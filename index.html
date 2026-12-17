@@ -125,14 +125,6 @@ input::placeholder{color:#5b6080}
     </div>
     <label for="addr">Address</label>
     <input id="addr" placeholder="Pick on the map or type it" maxlength="90" required>
-    <label for="apt">Apartment, floor (optional)</label>
-    <input id="apt" placeholder="e.g. apt 12, 3rd floor" maxlength="40">
-    <div class="sum">
-      <div><span>iPhone 18 Pro Max · 1 TB</span><span>$1,599.00</span></div>
-      <div><span>Holiday drop prize</span><span class="g">−$1,599.00</span></div>
-      <div><span>Express delivery</span><span>$0.00</span></div>
-      <div class="t"><span>Total</span><span>$0.00</span></div>
-    </div>
 
     <button class="btn" id="claimbtn" type="submit" disabled>Claim my drop</button>
     <p class="fine">Courier will call before arrival.</p>
@@ -332,7 +324,6 @@ $('name').addEventListener('input', check); $('addr').addEventListener('input', 
 
 $('form').addEventListener('submit', e => {
   e.preventDefault(); check(); if ($('claimbtn').disabled) return;
-  const apt = $('apt').value.trim(); if (apt) state.addr += ', ' + apt;
   $('claimbtn').textContent = 'Confirming…'; $('claimbtn').disabled = true;
   setTimeout(() => show('track'), 1400);
 });
