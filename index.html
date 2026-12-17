@@ -127,7 +127,7 @@ input::placeholder{color:#5b6080}
     <input id="addr" placeholder="Pick on the map or type it" maxlength="90" required>
 
     <button class="btn" id="claimbtn" type="submit" disabled>Claim my drop</button>
-    <p class="fine">Courier will call before arrival.</p>
+    <p class="fine">Delivery $0 · arrives in 2–3 days</p>
   </form>
 </div>
 
@@ -173,13 +173,13 @@ input::placeholder{color:#5b6080}
     </div>
     <div class="eta">
       <div><small>Tracking</small><b id="tnum">LD-000000</b></div>
-      <div><small>Arriving in</small><b id="tmin">38 min</b></div>
+      <div><small>Arriving</small><b id="tmin"></b></div>
       <div><small>Order total</small><b>$0.00</b></div>
     </div>
     <ol class="steps">
       <li class="done">Prize reserved<small>Just now</small></li>
       <li class="done">Packed at the warehouse<small>A moment ago</small></li>
-      <li class="now">Courier is driving to you<small>Live</small></li>
+      <li class="now">In transit to your city<small>Live</small></li>
       <li>Delivered</li>
     </ol>
     <div class="scene" aria-hidden="true">
@@ -346,7 +346,6 @@ const city = (h, seed, cols) => {
 $('far').innerHTML = city(120, 7, ['#4a2e78', '#55348a', '#3f2869']);
 $('mid').innerHTML = city(96, 42, ['#231a3d', '#2c2049', '#1c1533', '#33244f']);
 
-let mins = 38, tick;
 function show(step) {
   state.step = step;
   $('claim').classList.toggle('hide', step !== 'claim');
@@ -359,7 +358,9 @@ function show(step) {
     $('tnum').textContent = 'LD-' + Math.floor(100000 + Math.random() * 899999);
     window.scrollTo({top: 0, behavior: 'smooth'});
     setTimeout(prank, REVEAL_AFTER_MS);
-    clearInterval(tick); tick = setInterval(() => { if (mins > 3) $('tmin').textContent = (--mins) + ' min'; }, 4000);
+    const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return d; };
+    const a = day(2), b = day(3), m = x => x.toLocaleDateString('en-US', {month: 'short'});
+    $('tmin').textContent = m(a) === m(b) ? `${m(a)} ${a.getDate()}–${b.getDate()}` : `${m(a)} ${a.getDate()} – ${m(b)} ${b.getDate()}`;
   }
 }
 
