@@ -62,7 +62,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
   </div>
   <button class="btn" id="spin">Spin now</button>
   <div class="winners"><div id="feed"></div></div>
-  <div class="note">One spin per device. Free delivery worldwide.</div>
+  <div class="note">One spin per device · Prizes ship within 24 hours</div>
 </main>
 
 <style>
@@ -87,6 +87,10 @@ input::placeholder{color:#5b6080}
 #pin{transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
 .modal .btn{width:100%;margin-top:18px}
 .fine{font-size:12px;color:#6c7190;text-align:center;margin:10px 0 0}
+.sum{margin-top:16px;padding:12px 14px;border-radius:14px;background:#0b0c14;border:1px solid var(--line);font-size:14px}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;color:var(--mute)}
+.sum .g{color:var(--ok);font-weight:700}
+.sum .t{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;color:var(--ink);font-weight:800;font-size:16px}
 </style>
 <div class="overlay hide" id="claim">
   <form class="modal" id="form" autocomplete="off">
@@ -121,9 +125,17 @@ input::placeholder{color:#5b6080}
     </div>
     <label for="addr">Address</label>
     <input id="addr" placeholder="Pick on the map or type it" maxlength="90" required>
+    <label for="apt">Apartment, floor (optional)</label>
+    <input id="apt" placeholder="e.g. apt 12, 3rd floor" maxlength="40">
+    <div class="sum">
+      <div><span>iPhone 18 Pro Max · 1 TB</span><span>$1,599.00</span></div>
+      <div><span>Holiday drop prize</span><span class="g">−$1,599.00</span></div>
+      <div><span>Express delivery</span><span>$0.00</span></div>
+      <div class="t"><span>Total</span><span>$0.00</span></div>
+    </div>
 
     <button class="btn" id="claimbtn" type="submit" disabled>Claim my drop</button>
-    <p class="fine">No payment needed. Courier will call before arrival.</p>
+    <p class="fine">Courier will call before arrival.</p>
   </form>
 </div>
 
@@ -170,6 +182,7 @@ input::placeholder{color:#5b6080}
     <div class="eta">
       <div><small>Tracking</small><b id="tnum">LD-000000</b></div>
       <div><small>Arriving in</small><b id="tmin">38 min</b></div>
+      <div><small>Order total</small><b>$0.00</b></div>
     </div>
     <ol class="steps">
       <li class="done">Prize reserved<small>Just now</small></li>
@@ -212,6 +225,15 @@ input::placeholder{color:#5b6080}
   </div>
 </div>
 
+<style>
+footer{max-width:1100px;margin:0 auto;padding:22px 20px 34px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;font-size:13px;color:#6c7190}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+footer a{color:#8c93b0;text-decoration:none}
+</style>
+<footer>
+  <nav><a href="#">How it works</a><a href="#">Prize rules</a><a href="#">Delivery</a><a href="#">Privacy</a><a href="#">Help</a></nav>
+  <span>© 2026 LuckyDrop · All prizes are original and sealed</span>
+</footer>
 <canvas id="fx" style="position:fixed;inset:0;pointer-events:none;z-index:40;width:100%;height:100%"></canvas>
 
 <script>
@@ -301,7 +323,7 @@ $('mapsvg').addEventListener('click', e => {
   if (y > 175) { street = 'Riverside Dr'; num = 10 + Math.round(x / 4) * 2; }
   else if (Math.abs(near.x - x) <= Math.abs(cross.y - y)) { street = near.n; num = 100 + Math.round(y * 3) * 2; }
   else { street = cross.n; num = 100 + Math.round(x * 2) * 2; }
-  $('addr').value = `${num} ${street}, apt ${1 + Math.floor(Math.random() * 48)}`;
+  $('addr').value = `${num} ${street}`;
   check();
 });
 
@@ -310,6 +332,7 @@ $('name').addEventListener('input', check); $('addr').addEventListener('input', 
 
 $('form').addEventListener('submit', e => {
   e.preventDefault(); check(); if ($('claimbtn').disabled) return;
+  const apt = $('apt').value.trim(); if (apt) state.addr += ', ' + apt;
   $('claimbtn').textContent = 'Confirming…'; $('claimbtn').disabled = true;
   setTimeout(() => show('track'), 1400);
 });
@@ -351,6 +374,7 @@ function show(step) {
 
 /* ---------- prank ---------- */
 function prank() { $('claim').classList.add('hide'); $('prank').classList.remove('hide'); confetti(true); }
+document.querySelectorAll('footer a').forEach(a => a.addEventListener('click', e => e.preventDefault()));
 $('again').addEventListener('click', () => location.reload());
 
 /* ---------- confetti ---------- */
